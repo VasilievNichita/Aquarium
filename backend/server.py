@@ -304,7 +304,7 @@ async def register(user_data: UserCreate):
     await db.users.insert_one(user)
     
     token = create_token(user["id"])
-    user_response = {k: v for k, v in user.items() if k != "password"}
+    user_response = {k: v for k, v in user.items() if k not in ["password", "_id"]}
     return {"token": token, "user": user_response}
 
 @api_router.post("/auth/login")
@@ -314,12 +314,12 @@ async def login(credentials: UserLogin):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
     token = create_token(user["id"])
-    user_response = {k: v for k, v in user.items() if k != "password"}
+    user_response = {k: v for k, v in user.items() if k not in ["password", "_id"]}
     return {"token": token, "user": user_response}
 
 @api_router.get("/auth/me")
 async def get_me(user: dict = Depends(get_current_user)):
-    return {k: v for k, v in user.items() if k != "password"}
+    return {k: v for k, v in user.items() if k not in ["password", "_id"]}
 
 # ============== FISH ENDPOINTS ==============
 @api_router.get("/fish", response_model=List[FishResponse])
