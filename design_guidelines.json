@@ -1,0 +1,110 @@
+{
+  "identity": {
+    "name": "E1",
+    "archetype": "The Anti-AI Designer",
+    "mission": "Create a deep, immersive, 'Abyssal Neon' aesthetic that feels like a high-end game, not a SaaS app."
+  },
+  "typography": {
+    "headings": {
+      "family": "Syne, sans-serif",
+      "weights": ["700", "800"],
+      "usage": "Main titles, Rarity labels, Big numbers. Use tight tracking (-0.02em).",
+      "import_url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap"
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Descriptions, UI text, Leaderboard data.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#020617",
+      "surface": "#0f172a",
+      "surface_highlight": "#1e293b",
+      "border": "rgba(255, 255, 255, 0.08)",
+      "primary": "#06b6d4",
+      "text_primary": "#f8fafc",
+      "text_secondary": "#94a3b8"
+    },
+    "rarity": {
+      "common": "#06b6d4",
+      "rare": "#a855f7",
+      "legendary": "#eab308",
+      "mythical": "#f43f5e"
+    },
+    "gradients": {
+      "ocean_depth": "linear-gradient(to bottom, #0f172a, #020617)",
+      "glass": "linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%)",
+      "glow_cyan": "radial-gradient(circle at center, rgba(6, 182, 212, 0.15) 0%, transparent 70%)"
+    }
+  },
+  "layout_strategy": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "gap-12",
+      "component_gap": "gap-6"
+    },
+    "grid_modes": {
+      "dashboard": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+    }
+  },
+  "components": {
+    "Aquarium": {
+      "description": "A 3D perspective container representing the tank.",
+      "style": "h-[50vh] w-full relative overflow-hidden rounded-3xl border border-white/10 bg-[url('https://images.unsplash.com/photo-1765285947952-a3c79761a9b0?q=85&w=1920&auto=format&fit=crop')] bg-cover bg-center shadow-2xl shadow-cyan-900/20",
+      "features": [
+        "Perspective: 1000px",
+        "Fish elements: Absolute positioned, using 'float' animation keyframes",
+        "Overlay: Gradient overlay at bottom to blend into the UI"
+      ]
+    },
+    "CaseOpener": {
+      "description": "CS:GO style horizontal reel.",
+      "style": "relative h-48 w-full bg-black/40 rounded-xl border-y-2 border-yellow-500/50 overflow-hidden flex items-center",
+      "animation": "The reel strip must translate horizontally. Use a cubic-bezier(0.25, 1, 0.5, 1) for the 'snap' effect."
+    },
+    "FishCard": {
+      "description": "Glassmorphic card for fish details.",
+      "style": "backdrop-blur-xl bg-slate-900/60 border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all duration-300"
+    },
+    "Leaderboard": {
+      "description": "Data table with neon accents.",
+      "style": "w-full text-left border-collapse",
+      "row_style": "border-b border-white/5 hover:bg-white/5 transition-colors",
+      "rank_1_style": "text-yellow-400 font-bold drop-shadow-[0_0_8px_rgba(234,179,8,0.5)]"
+    }
+  },
+  "assets": {
+    "backgrounds": [
+      "https://images.unsplash.com/photo-1765285947952-a3c79761a9b0?q=85&w=1920&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1768463851915-f781a273724d?q=85&w=1920&auto=format&fit=crop"
+    ],
+    "fish": [
+      {
+        "name": "Neon Jelly",
+        "url": "https://images.unsplash.com/photo-1770231012980-7e8e0d06f569?q=85&w=600&auto=format&fit=crop",
+        "type": "Common"
+      },
+      {
+        "name": "Royal Tang",
+        "url": "https://images.unsplash.com/photo-1599962765546-4c627fd0b8b8?q=85&w=600&auto=format&fit=crop",
+        "type": "Rare"
+      },
+      {
+        "name": "Golden Discus",
+        "url": "https://images.unsplash.com/photo-1768826117310-9a248609080d?q=85&w=600&auto=format&fit=crop",
+        "type": "Legendary"
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "NEVER use default scrollbars. Custom thin scrollbar in cyan/slate.",
+    "All interactive elements must have a 'hover:text-cyan-400' or similar feedback.",
+    "Use 'data-testid' for all buttons and inputs.",
+    "Do not use 'alert()' for errors. Use 'sonner' toasts.",
+    "Ensure the 3D aquarium does not cause horizontal scroll on mobile (overflow-hidden)."
+  ],
+  "instructions_to_main_agent": "You are building a game, not a form. Prioritize 'Juice' (visual feedback). When a user opens a case, the animation must be smooth and the result must feel weighty. Use the provided image URLs for the fish. Implement the 'Syne' font for all headings to give it that unique character."
+}
